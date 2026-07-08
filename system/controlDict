@@ -1,0 +1,134 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.0.1                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     pimpleFoam;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         3.69; // alpha=0.4 instability development; runTimeModifiable, extend live if m=7 not saturated
+
+deltaT          0.002; // small start to ride out IC-settling transient; ramps to maxDeltaT
+
+writeControl    adjustableRunTime;
+
+writeInterval   0.02; // ~67 uniform snapshots over 1s for azimuthal-mode FFT / growth-rate fit
+
+// --- time-step control: Co ceiling + dt cap (the cap is the real limiter here) ---
+adjustTimeStep  yes;
+maxCo           5;     // ceiling / safety net only; rarely binds at these velocities
+maxDeltaT       0.011; // operating cap: dt=0.015 -> Co~1.8 at |U|max~0.12 m/s (alpha=0.4, G=5040), decays as ring weakens
+
+purgeWrite      0;
+
+writeFormat     binary;  // 280^3=22M cells: binary full-field write ~0.5 GB vs ascii ~1.3 GB each
+
+writePrecision  12;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   12;
+
+runTimeModifiable true;
+
+
+// ************************************************************************* //
+
+functions
+{
+    // #includeFunc Q
+    // #include "maxQOnPlanes"
+
+    // Q
+    // {
+    //     type            Q;
+    //     libs        ("libfieldFunctionObjects.so");
+    // }
+
+    // vorticity1
+    // {
+    //     // Mandatory entries (unmodifiable)
+    //     type        vorticity;
+    //     libs        (fieldFunctionObjects);
+
+    //     // Optional (inherited) entries
+    // }
+
+
+	// #includeFunc patchAverage(patch=leftBoundary, fields=(U))
+// ///////////////////////////////////////////////////////////////////////////
+
+//     minmaxdomain
+//     {
+// 	type fieldMinMax;
+// 	//type banana;
+
+// 	functionObjectLibs ("libfieldFunctionObjects.so");
+
+// 	enabled true;
+
+// 	mode component;
+
+// 	writeControl timeStep;
+// 	writeInterval 1;
+
+// 	log true;
+
+// 	fields (p U);
+//     }
+
+// ///////////////////////////////////////////////////////////////////////////
+// outletFlowRate
+//     {
+//         type            flowRatePatch;
+//         functionObjectLibs ("libfieldFunctionObjects.so");
+//         enabled         true;
+//         outputControl   timeStep;
+//         log             true;
+//         patch           outlet;  // Replace 'outlet' with the name of your patch
+//         flowDir         (1 0 0); // Assuming flow direction is along the x-axis
+//     }
+    // maxQOnPlanes
+    // {
+    //     type      surfaces;
+    //     functionObject  true;
+    //     surfaces
+    //     (   
+    //         y_0_plane
+    //         {
+    //             name    y_0_plane;
+    //             type    cuttingPlane;
+    //             planeType  pointAndNormal;
+    //             normal  (0 1 0);  // Normal vector for y plane
+    //             point   (0 0 0);  // Point on the plane
+    //             // addprefix 0;      // Optional: adds a prefix to the output names
+    //         }
+    //     );
+    //     fields     (Q);
+    //     writeControl timeStep;
+    //     writeInterval 1;
+    //     outputFileName "maxQOnPlanes";
+    //     interpolationScheme cellPoint;
+    //     surfaceFormat raw;
+    // }
+    
+};

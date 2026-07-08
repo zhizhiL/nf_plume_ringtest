@@ -1,0 +1,75 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.0.1                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        solver          GAMG;          // multigrid: ~10-30 cycles vs ~300 PCG iters at 22M cells
+        smoother        GaussSeidel;
+        tolerance       1e-06;
+        relTol          0.01;
+    }
+
+    pFinal
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-06;
+        relTol          0;
+    }
+
+    U
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-08;
+        relTol          0;
+    }
+
+     UFinal
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-06;
+        relTol          0;
+    }
+
+}
+
+// PISO
+// {
+//     nCorrectors     2;
+//     nNonOrthogonalCorrectors 1;
+
+//     //pRefCell        0;
+//     //pRefValue       0;
+//     pRefPoint       (0 0 0);
+//     pRefValue       0;
+// }
+
+PIMPLE
+{
+    nOuterCorrectors 2;   // REQUIRED for stable/accurate Co>1 (was PISO-mode: 1 outer)
+    nCorrectors     2;
+    nNonOrthogonalCorrectors 1;
+    pRefPoint       (0 0 0);
+    pRefValue       0;
+}
+
+
+// ************************************************************************* //

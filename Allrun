@@ -1,0 +1,69 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Norbury vortex-ring azimuthal-instability test, adaptive (locally-refined) mesh.
+#   Usage:   ./Allrun R1|R2|R3|R4   [nCores]
+# Run from THIS directory (it IS the OpenFOAM case). Source OpenFOAM 12 first.
+#------------------------------------------------------------------------------
+cd "${0%/*}" || exit 1
+: "${WM_PROJECT_DIR:?source OpenFOAM 12 first}"
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+RING=${1:?"usage: ./Allrun R1|R2|R3|R4 [nCores]"}
+NP=${2:-8}                     # MPI ranks = physical cores on this machine
+
+# per-ring specs (see README table).  WPHY = co-moving inflow speed |W| [m/s]
+case "$RING" in
+  R1) M=13; LVL=2; MDT=0.0057; TEND=2.56; WPHY=0.0682 ;;   # alpha=0.2 Gamma=5040
+  R2) M=13; LVL=2; MDT=0.0034; TEND=1.54; WPHY=0.1136 ;;   # alpha=0.2 Gamma=8400
+  R3) M=6;  LVL=1; MDT=0.011;  TEND=3.69; WPHY=0.0531 ;;   # alpha=0.4 Gamma=5040
+  R4) M=6;  LVL=1; MDT=0.0068; TEND=2.21; WPHY=0.0885 ;;   # alpha=0.4 Gamma=8400
+  *)  echo "unknown ring $RING"; exit 1 ;;
+esac
+echo "== $RING : seed m=$M, coreRefine=$LVL level(s), maxDeltaT=$MDT, endTime=$TEND, inflow=-$WPHY, np=$NP =="
+
+# 0) build the seeding utility (fold-fixed, CLI m/eps)
+echo "== wmake readToroidalRaw =="
+( cd src/readToroidalRaw && wmake ) 2>&1 | tee log.wmake
+
+# 1) initial condition (.raw meridional field) for this ring
+if [ ! -f initialU_data/U.raw ]; then
+    echo "== generate_ring.py --ring $RING =="
+    python3 generate_ring.py --ring "$RING" --outdir initialU_data 2>&1 | tee log.generate
+fi
+
+# 2) base mesh (168^3) + local toroidal core refinement (LVL levels)
+runApplication blockMesh
+for i in $(seq 1 "$LVL"); do
+    runApplication -a topoSet
+    runApplication -a refineHexMesh coreShell -overwrite
+done
+runApplication checkMesh -constant
+
+# 3) per-ring time controls
+foamDictionary system/controlDict -entry endTime   -set "$TEND" >/dev/null
+foamDictionary system/controlDict -entry maxDeltaT -set "$MDT"  >/dev/null
+
+# 4) fresh 0/, set this ring's co-moving inflow, then seed azimuthal mode m (eps=1mm)
+rm -rf 0 && cp -r 0.orig 0
+foamDictionary 0/U -entry "boundaryField.rightBoundary.value" \
+              -set "uniform (-$WPHY 0 0)" >/dev/null
+echo "== readToroidalRaw: seed m=$M, eps=1mm, inflow=-$WPHY =="
+readToroidalRaw -X initialU_data/X.raw -Y initialU_data/Y.raw \
+                -phi initialU_data/phi.raw -U initialU_data/U.raw \
+                -perturb -m "$M" -eps 0.001 -phaseDeg 7.5 2>&1 | tee log.readToroidalRaw
+
+# 5) decompose (NP subdomains) + run
+foamDictionary system/decomposeParDict -entry numberOfSubdomains -set "$NP" >/dev/null
+runApplication decomposePar
+# OpenFOAM 11/12: pimpleFoam is superseded by the modular incompressibleFluid solver.
+runParallel foamRun -solver incompressibleFluid
+
+# 6) reconstruct for post-processing
+runApplication reconstructPar
+echo "== DONE $RING; last time $(foamListTimes | tail -1) =="
+#------------------------------------------------------------------------------
+# Post (single-phase azimuthal analysis):
+#   foamPostProcess -func Q
+#   foamPostProcess -func maxQOnPlanes
+#   python3 analysis/conv_analyze.py .        # growth rate of seeded mode vs grid-4
+#------------------------------------------------------------------------------

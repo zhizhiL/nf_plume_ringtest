@@ -1,0 +1,740 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Azimuthal Q-sampling: N=90 meridional planes, 2deg spacing, 1deg offset      |
+| -> 180 uniform azimuths over [0,360); NO plane on mesh axes (0/90/180/270).  |
+| normal(a)=(0,-sin a,cos a). Split by in-plane radial sign in post-processing.|
+\*---------------------------------------------------------------------------*/
+
+maxQOnPlanes
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    writeControl    writeTime;
+    fields          (Q);
+    surfaceFormat   raw;
+    interpolation   true;
+    interpolationScheme cellPoint;
+
+    surfaces
+    (
+        plane_001p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.0174524064 0.9998476952);
+            interpolate true;
+        }
+        plane_003p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.0523359562 0.9986295348);
+            interpolate true;
+        }
+        plane_005p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.0871557427 0.9961946981);
+            interpolate true;
+        }
+        plane_007p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.1218693434 0.9925461516);
+            interpolate true;
+        }
+        plane_009p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.1564344650 0.9876883406);
+            interpolate true;
+        }
+        plane_011p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.1908089954 0.9816271834);
+            interpolate true;
+        }
+        plane_013p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.2249510543 0.9743700648);
+            interpolate true;
+        }
+        plane_015p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.2588190451 0.9659258263);
+            interpolate true;
+        }
+        plane_017p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.2923717047 0.9563047560);
+            interpolate true;
+        }
+        plane_019p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.3255681545 0.9455185756);
+            interpolate true;
+        }
+        plane_021p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.3583679495 0.9335804265);
+            interpolate true;
+        }
+        plane_023p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.3907311285 0.9205048535);
+            interpolate true;
+        }
+        plane_025p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.4226182617 0.9063077870);
+            interpolate true;
+        }
+        plane_027p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.4539904997 0.8910065242);
+            interpolate true;
+        }
+        plane_029p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.4848096202 0.8746197071);
+            interpolate true;
+        }
+        plane_031p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.5150380749 0.8571673007);
+            interpolate true;
+        }
+        plane_033p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.5446390350 0.8386705679);
+            interpolate true;
+        }
+        plane_035p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.5735764364 0.8191520443);
+            interpolate true;
+        }
+        plane_037p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6018150232 0.7986355100);
+            interpolate true;
+        }
+        plane_039p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6293203910 0.7771459615);
+            interpolate true;
+        }
+        plane_041p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6560590290 0.7547095802);
+            interpolate true;
+        }
+        plane_043p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6819983601 0.7313537016);
+            interpolate true;
+        }
+        plane_045p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7071067812 0.7071067812);
+            interpolate true;
+        }
+        plane_047p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7313537016 0.6819983601);
+            interpolate true;
+        }
+        plane_049p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7547095802 0.6560590290);
+            interpolate true;
+        }
+        plane_051p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7771459615 0.6293203910);
+            interpolate true;
+        }
+        plane_053p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7986355100 0.6018150232);
+            interpolate true;
+        }
+        plane_055p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8191520443 0.5735764364);
+            interpolate true;
+        }
+        plane_057p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8386705679 0.5446390350);
+            interpolate true;
+        }
+        plane_059p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8571673007 0.5150380749);
+            interpolate true;
+        }
+        plane_061p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8746197071 0.4848096202);
+            interpolate true;
+        }
+        plane_063p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8910065242 0.4539904997);
+            interpolate true;
+        }
+        plane_065p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9063077870 0.4226182617);
+            interpolate true;
+        }
+        plane_067p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9205048535 0.3907311285);
+            interpolate true;
+        }
+        plane_069p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9335804265 0.3583679495);
+            interpolate true;
+        }
+        plane_071p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9455185756 0.3255681545);
+            interpolate true;
+        }
+        plane_073p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9563047560 0.2923717047);
+            interpolate true;
+        }
+        plane_075p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9659258263 0.2588190451);
+            interpolate true;
+        }
+        plane_077p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9743700648 0.2249510543);
+            interpolate true;
+        }
+        plane_079p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9816271834 0.1908089954);
+            interpolate true;
+        }
+        plane_081p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9876883406 0.1564344650);
+            interpolate true;
+        }
+        plane_083p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9925461516 0.1218693434);
+            interpolate true;
+        }
+        plane_085p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9961946981 0.0871557427);
+            interpolate true;
+        }
+        plane_087p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9986295348 0.0523359562);
+            interpolate true;
+        }
+        plane_089p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9998476952 0.0174524064);
+            interpolate true;
+        }
+        plane_091p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9998476952 -0.0174524064);
+            interpolate true;
+        }
+        plane_093p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9986295348 -0.0523359562);
+            interpolate true;
+        }
+        plane_095p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9961946981 -0.0871557427);
+            interpolate true;
+        }
+        plane_097p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9925461516 -0.1218693434);
+            interpolate true;
+        }
+        plane_099p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9876883406 -0.1564344650);
+            interpolate true;
+        }
+        plane_101p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9816271834 -0.1908089954);
+            interpolate true;
+        }
+        plane_103p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9743700648 -0.2249510543);
+            interpolate true;
+        }
+        plane_105p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9659258263 -0.2588190451);
+            interpolate true;
+        }
+        plane_107p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9563047560 -0.2923717047);
+            interpolate true;
+        }
+        plane_109p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9455185756 -0.3255681545);
+            interpolate true;
+        }
+        plane_111p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9335804265 -0.3583679495);
+            interpolate true;
+        }
+        plane_113p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9205048535 -0.3907311285);
+            interpolate true;
+        }
+        plane_115p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.9063077870 -0.4226182617);
+            interpolate true;
+        }
+        plane_117p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8910065242 -0.4539904997);
+            interpolate true;
+        }
+        plane_119p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8746197071 -0.4848096202);
+            interpolate true;
+        }
+        plane_121p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8571673007 -0.5150380749);
+            interpolate true;
+        }
+        plane_123p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8386705679 -0.5446390350);
+            interpolate true;
+        }
+        plane_125p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.8191520443 -0.5735764364);
+            interpolate true;
+        }
+        plane_127p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7986355100 -0.6018150232);
+            interpolate true;
+        }
+        plane_129p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7771459615 -0.6293203910);
+            interpolate true;
+        }
+        plane_131p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7547095802 -0.6560590290);
+            interpolate true;
+        }
+        plane_133p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7313537016 -0.6819983601);
+            interpolate true;
+        }
+        plane_135p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.7071067812 -0.7071067812);
+            interpolate true;
+        }
+        plane_137p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6819983601 -0.7313537016);
+            interpolate true;
+        }
+        plane_139p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6560590290 -0.7547095802);
+            interpolate true;
+        }
+        plane_141p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6293203910 -0.7771459615);
+            interpolate true;
+        }
+        plane_143p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.6018150232 -0.7986355100);
+            interpolate true;
+        }
+        plane_145p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.5735764364 -0.8191520443);
+            interpolate true;
+        }
+        plane_147p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.5446390350 -0.8386705679);
+            interpolate true;
+        }
+        plane_149p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.5150380749 -0.8571673007);
+            interpolate true;
+        }
+        plane_151p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.4848096202 -0.8746197071);
+            interpolate true;
+        }
+        plane_153p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.4539904997 -0.8910065242);
+            interpolate true;
+        }
+        plane_155p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.4226182617 -0.9063077870);
+            interpolate true;
+        }
+        plane_157p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.3907311285 -0.9205048535);
+            interpolate true;
+        }
+        plane_159p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.3583679495 -0.9335804265);
+            interpolate true;
+        }
+        plane_161p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.3255681545 -0.9455185756);
+            interpolate true;
+        }
+        plane_163p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.2923717047 -0.9563047560);
+            interpolate true;
+        }
+        plane_165p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.2588190451 -0.9659258263);
+            interpolate true;
+        }
+        plane_167p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.2249510543 -0.9743700648);
+            interpolate true;
+        }
+        plane_169p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.1908089954 -0.9816271834);
+            interpolate true;
+        }
+        plane_171p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.1564344650 -0.9876883406);
+            interpolate true;
+        }
+        plane_173p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.1218693434 -0.9925461516);
+            interpolate true;
+        }
+        plane_175p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.0871557427 -0.9961946981);
+            interpolate true;
+        }
+        plane_177p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.0523359562 -0.9986295348);
+            interpolate true;
+        }
+        plane_179p0
+        {
+            type        cuttingPlane;
+            planeType   pointAndNormal;
+            point       (0 0 0);
+            normal      (0 -0.0174524064 -0.9998476952);
+            interpolate true;
+        }
+    );
+}
